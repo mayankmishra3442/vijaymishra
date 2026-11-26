@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f1">
+    <meta name="description" content="A considered portfolio and studio for independent designers.">
+    <title>Designer Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell" id="studio">
+      <aside class="sidebar">
+        <a class="wordmark" href="#" data-view-link="overview" aria-label="Form and Field home"><span class="brand-mark">f.</span><span>form<span class="brand-light">&</span>field</span></a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Studio navigation">
+          <button class="nav-link active" data-view-link="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-link" data-view-link="projects"><span class="nav-icon">▧</span>Projects <span class="nav-count" id="project-count">06</span></button>
+          <button class="nav-link" data-view-link="files"><span class="nav-icon">▤</span>Files</button>
+          <button class="nav-link" data-view-link="profile"><span class="nav-icon">◎</span>Profile</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="nav-link" id="open-public-nav"><span class="nav-icon">↗</span>View portfolio</button>
+          <div class="sidebar-profile">
+            <div class="avatar" id="sidebar-avatar">AM</div>
+            <div><strong>Ajay Mishra</strong><span>Independent designer</span></div>
+            <span class="online-dot"></span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Studio</span><span class="crumb-slash">/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="save-status"><i></i> Changes saved</span>
+            <button class="icon-button" id="theme-toggle" aria-label="Switch color theme" title="Switch color theme">☼</button>
+            <button class="button button-dark topbar-portfolio" id="open-public">View portfolio <span>↗</span></button>
+          </div>
+        </header>
+
+        <div class="upload-progress" id="upload-progress" hidden><span class="upload-progress-bar" id="upload-progress-bar"></span><small id="upload-progress-label">Saving files…</small></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+        <section class="view-panel active" id="view-overview">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE SPACE</p>
+              <h1>A good day to make<br><em>good things.</em></h1>
+              <p class="welcome-subtitle">A little space for the work you’re proud of.</p>
+            </div>
+            <button class="button button-dark" id="new-project"><span class="button-plus">＋</span> New project</button>
+          </div>
+
+          <div class="stats-row">
+            <article class="stat-card"><span class="stat-label">Portfolio projects</span><strong id="stat-projects">06</strong><span class="stat-note"><span class="tiny-dot"></span> <span id="stat-visible">4 published</span></span></article>
+            <article class="stat-card"><span class="stat-label">Studio files</span><strong id="stat-files">03</strong><span class="stat-note">Across your library</span></article>
+            <article class="stat-card stat-card-accent"><span class="stat-label">Portfolio status</span><strong class="status-text">Looking lovely</strong><span class="stat-note"><span class="tiny-dot"></span> Your site is live</span></article>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">THE GOOD STUFF</p><h2>Selected projects <span class="heading-count" id="overview-count">06</span></h2></div>
+            <button class="text-link" data-view-link="projects">All projects <span>↗</span></button>
+          </div>
+          <div class="project-grid overview-grid" id="overview-project-grid"></div>
+
+          <div class="overview-bottom">
+            <section class="upload-panel">
+              <div class="upload-intro"><span class="upload-icon">↑</span><div><h3>Drop it in your studio</h3><p>Images, PDFs, case studies — all in one place.</p></div></div>
+              <button class="button button-outline" id="quick-upload">Upload files <span>＋</span></button>
+              <input type="file" id="quick-file-input" multiple hidden>
+              <div class="drop-hint">or drag and drop files here</div>
+            </section>
+            <section class="recent-panel">
+              <div class="recent-heading"><div><p class="eyebrow">FRESH OFF THE DESK</p><h3>Recent files</h3></div><button class="text-link" data-view-link="files">View all <span>↗</span></button></div>
+              <div id="recent-files"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-projects">
+          <div class="page-heading-row">
+            <div><p class="eyebrow">YOUR BODY OF WORK</p><h1>Projects <span class="heading-count" id="projects-page-count">06</span></h1><p class="page-subtitle">The things you’ve made, in one thoughtful place.</p></div>
+            <button class="button button-dark" id="new-project-page"><span class="button-plus">＋</span> New project</button>
+          </div>
+          <div class="filter-toolbar">
+            <div class="filter-chips" id="studio-filters"></div>
+            <label class="search-box"><span>⌕</span><input id="studio-search" type="search" placeholder="Find a project" aria-label="Search projects"><kbd>⌘ K</kbd></label>
+          </div>
+          <div class="project-grid studio-project-grid" id="studio-project-grid"></div>
+          <div class="empty-state" id="projects-empty" hidden><span>✳</span><h3>No projects found</h3><p>Try a different search or category.</p></div>
+        </section>
+
+        <section class="view-panel" id="view-files">
+          <div class="page-heading-row">
+            <div><p class="eyebrow">THE PAPER TRAIL</p><h1>Files & documents</h1><p class="page-subtitle">Your important things, neatly within reach.</p></div>
+            <button class="button button-dark" id="upload-files"><span class="button-plus">↑</span> Upload files</button>
+          </div>
+          <input type="file" id="file-input" multiple hidden>
+          <section class="resume-card">
+            <div class="resume-art"><span class="resume-sheet"><span class="resume-sheet-rule"></span><span class="resume-sheet-rule short"></span><span class="resume-sheet-avatar"></span><span class="resume-sheet-lines"></span></span></div>
+            <div class="resume-copy"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Your resume</h2><p id="resume-updated">Last updated just now</p><div class="resume-actions"><button class="button button-dark" id="preview-resume">Preview resume <span>↗</span></button><button class="button button-outline" id="download-resume">Download <span>↓</span></button><label class="text-link upload-resume-label" id="resume-upload-label" for="resume-input">Upload resume <span>↑</span></label><button class="button button-delete" id="delete-resume" type="button" hidden>Delete resume <span>×</span></button><input id="resume-input" type="file" accept=".pdf,.doc,.docx,.txt" hidden></div></div>
+            <span class="resume-badge">READY TO SHARE</span>
+          </section>
+          <div class="section-heading files-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h2>Documents <span class="heading-count" id="documents-count">00</span></h2></div><div class="document-filter-wrap"><label class="search-box compact-search"><span>⌕</span><input id="file-search" type="search" placeholder="Search files" aria-label="Search files"></label></div></div>
+          <div class="file-table">
+            <div class="file-table-head"><span>NAME</span><span>TYPE</span><span>ADDED</span><span>SIZE</span><span></span></div>
+            <div id="file-list"></div>
+            <div class="empty-files" id="files-empty" hidden><span>▤</span><h3>Your library is waiting</h3><p>Upload a resume, case study or anything you’d like to keep close.</p><button class="button button-outline" id="empty-upload">Upload your first file</button></div>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-profile">
+          <div class="page-heading-row"><div><p class="eyebrow">THE PERSON BEHIND THE PIXELS</p><h1>Your profile</h1><p class="page-subtitle">A few words that help people get to know you.</p></div><button class="button button-dark" id="save-profile">Save changes <span>↗</span></button></div>
+          <div class="profile-layout">
+            <div class="profile-card"><div class="profile-avatar" id="profile-avatar">AM</div><h2>Alex Morgan</h2><p>Independent designer · Brooklyn, NY</p><span class="profile-availability"><i></i> Available for select projects</span></div>
+            <form class="profile-form" id="profile-form">
+              <label>Your name<input name="name" value="Alex Morgan" required></label>
+              <label>What you do<input name="role" value="Independent designer"></label>
+              <label>A short introduction<textarea name="bio" rows="4">I’m a multidisciplinary designer working at the intersection of thoughtful strategy and beautiful details. I partner with kind people to make brands and digital experiences that feel a little more human.</textarea></label>
+              <div class="form-two-col"><label>Email address<input name="email" type="email" value="hello@alexmorgan.design"></label><label>Location<input name="location" value="Brooklyn, NY"></label></div>
+              <div class="social-links-form"><label>LinkedIn<input name="linkedin" value="linkedin.com/in/alexmorgan"></label><label>Instagram<input name="instagram" value="instagram.com/alexmorgan"></label></div>
+              <label>WhatsApp number <span class="field-hint">Optional. Add country code for a direct chat link.</span><input name="whatsapp" type="tel" placeholder="+1 555 123 4567"></label>
+            </form>
+          </div>
+          <div class="contact-preview"><div><p class="eyebrow">A SMALL NOTE</p><h2>Good work starts with<br><em>a good conversation.</em></h2></div><div class="contact-actions"><a href="mailto:hello@alexmorgan.design" class="button button-dark" id="contact-link">Say hello <span>↗</span></a><a href="https://wa.me/?text=Hi%20Alex%2C%20I%27d%20love%20to%20talk%20about%20a%20project." class="button button-outline" id="contact-whatsapp-link" target="_blank" rel="noreferrer">WhatsApp <span>↗</span></a></div></div>
+        </section>
+      </main>
+    </div>
+
+    <section class="public-site" id="public-site" hidden>
+      <header class="public-nav"><a class="public-wordmark" href="#" id="public-home"><span class="brand-mark">a.</span><span>Alex Morgan<span class="public-role">Independent designer</span></span></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button class="icon-button" id="public-theme-toggle" aria-label="Switch color theme">☼</button><button class="button button-dark" id="back-to-studio">Studio <span>↗</span></button></nav></header>
+      <main class="public-main">
+        <section class="public-hero"><p class="eyebrow"><span class="eyebrow-line"></span> <span id="public-hero-eyebrow">INDEPENDENT DESIGNER · BROOKLYN, NY</span></p><h1>Making the complex<br>feel <em>considered.</em></h1><div class="public-hero-bottom"><p id="public-hero-bio">I’m Alex, a multidisciplinary designer partnering with good people to build thoughtful brands and digital experiences.</p><a class="round-link" href="#work" aria-label="Scroll to work">↓</a></div><div class="hero-flower" aria-hidden="true"><span>✳</span></div></section>
+        <section class="public-work" id="work"><div class="section-heading public-section-heading"><div><p class="eyebrow">A FEW THINGS I’VE MADE</p><h2>Selected work <span class="heading-count" id="public-count">04</span></h2></div><label class="search-box public-search"><span>⌕</span><input id="public-search" type="search" placeholder="Search work" aria-label="Search portfolio"></label></div><div class="public-filters" id="public-filters"></div><div class="project-grid public-project-grid" id="public-project-grid"></div><div class="empty-state" id="public-empty" hidden><span>✳</span><h3>Nothing here just yet</h3><p>Try another category or search.</p></div></section>
+        <section class="public-about" id="about"><div class="about-label"><p class="eyebrow">A LITTLE ABOUT ME</p><div class="about-monogram">a.</div></div><div class="about-copy"><h2>Curious by nature.<br><em>Intentional by design.</em></h2><p id="public-bio">I’m a multidisciplinary designer working at the intersection of thoughtful strategy and beautiful details. I partner with kind people to make brands and digital experiences that feel a little more human.</p><div class="social-links"><a id="social-linkedin" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a><a id="social-instagram" href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram ↗</a><a id="social-email" href="mailto:hello@alexmorgan.design">Email ↗</a><a id="social-whatsapp" href="https://wa.me/?text=Hi%20Alex%2C%20I%27d%20love%20to%20talk%20about%20a%20project." target="_blank" rel="noreferrer">WhatsApp ↗</a></div></div></section>
+        <section class="public-contact" id="contact"><p class="eyebrow"><span class="eyebrow-line"></span> HAVE A GOOD ONE IN MIND?</p><h2>Let’s make<br><em>something matter.</em></h2><div class="contact-actions"><a href="mailto:hello@alexmorgan.design" class="button button-dark" id="public-contact-link">Start a conversation <span>↗</span></a><a href="https://wa.me/?text=Hi%20Alex%2C%20I%27d%20love%20to%20talk%20about%20a%20project." class="button button-outline" id="public-whatsapp-link" target="_blank" rel="noreferrer">Message on WhatsApp <span>↗</span></a></div><div class="public-footer"><span>© <span id="copyright-year">2026</span> <span id="footer-name">Alex Morgan</span></span><span>Made with care, and a little coffee.</span><a href="#top">Back to top ↑</a></div></section>
+      </main>
+    </section>
+
+    <dialog class="project-dialog" id="project-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+      <form id="project-form" class="project-form">
+        <p class="eyebrow" id="project-form-eyebrow">A NEW ADDITION</p><h2 id="project-form-title">Make a project</h2><input name="id" type="hidden">
+        <label>Project title<input name="title" placeholder="A name worth remembering" required maxlength="70"></label>
+        <div class="form-two-col"><label>Category<select name="category"><option>UI/UX</option><option>Branding</option><option>Graphic Design</option><option>Motion</option><option>Client Work</option></select></label><label>Visibility<select name="visibility"><option value="Public">Public</option><option value="Unlisted">Unlisted · link-only</option><option value="Draft">Draft</option></select></label></div>
+        <label>Project summary<textarea name="description" rows="2" placeholder="What made this project worth making?" required maxlength="220"></textarea></label>
+        <label>The problem<textarea name="problem" rows="2" placeholder="What needed to change?" maxlength="260"></textarea></label>
+        <label>Process & iterations<textarea name="process" rows="2" placeholder="How did you explore and shape the solution?" maxlength="300"></textarea></label>
+        <label>Role & tools<input name="tools" placeholder="Art direction · Figma, Illustrator"></label>
+        <label class="project-image-label">Cover image <span>Optional — a studio-ready crop is created for you.</span><input name="cover" type="file" accept="image/*"></label>
+        <button class="text-link remove-cover-button" id="remove-cover" type="button" hidden>Remove uploaded cover <span>×</span></button>
+        <button class="button button-dark submit-project" type="submit">Save project <span>↗</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="detail-dialog" id="detail-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+      <div id="detail-content"></div>
+    </dialog>
+
+    <dialog class="preview-dialog" id="preview-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close preview">×</button></form>
+      <div id="preview-content"></div>
+    </dialog>
+
+    <template id="project-card-template">
+      <article class="project-card">
+        <button class="project-cover" type="button" aria-label="Open project">
+          <span class="project-cover-art"></span><span class="cover-index"></span><span class="cover-open">↗</span>
+        </button>
+        <div class="project-card-info"><div><h3></h3><p class="project-meta"></p></div><span class="visibility-pill"></span></div>
+      </article>
+    </template>
+    <script src="app.js"></script>
+  </body>
+</html>
